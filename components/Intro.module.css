@@ -1,0 +1,150 @@
+/* Thiếu file font thì title dùng Times thu nhỏ để không tràn màn hình */
+@font-face {
+  font-family: "VN Fourt Carsey";
+  src: url("/fonts/VN-Fourt-Carsey.ttf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Title Fallback";
+  src: local("Times New Roman"), local("Times"), local("Liberation Serif");
+  size-adjust: 70%;
+}
+
+.intro { background: #000; }
+
+.header {
+  position: relative;
+  z-index: 10;
+  background: #f3f2ee;
+  border-bottom: 1px solid #dddbd5;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 61px;
+  max-width: 1164px; /* 1124px nội dung + 2 x 20px */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.nav a { color: #161616; text-decoration: none; white-space: nowrap; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 8px; }
+.brand { font-size: 20px; }
+.links, .menu ul { list-style: none; margin: 0; padding: 0; font-size: 17px; }
+.links { display: flex; gap: 31px; }
+
+.menu { display: none; }
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  color: #161616;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu ul {
+  position: absolute;
+  inset: 100% 0 auto 0;
+  background: #f3f2ee;
+  padding: 8px 20px 16px;
+}
+.menu li a { display: block; padding: 10px 0; }
+
+.hero { container-type: inline-size; overflow: hidden; }
+
+/* --u = 1px trong Figma, co giãn theo chiều rộng (frame 1440px) */
+.stage {
+  --u: calc(100cqw / 1440);
+  position: relative;
+  height: calc(735 * var(--u));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.notes {
+  position: absolute;
+  top: 0;
+  left: calc(-1704 * var(--u)); /* -656 - 1048 */
+  width: calc(3144 * var(--u)); /* 3 x 1048 */
+  height: calc(859 * var(--u));
+  background: url("/intro/notes.svg") repeat-x;
+  background-size: calc(1048 * var(--u)) 100%;
+  animation: slide 7s linear infinite;
+}
+@keyframes slide {
+  to { transform: translateX(calc(1048 * var(--u))); }
+}
+
+.title, .subtitle {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  color: #ffe6ab;
+  font-weight: 400;
+}
+.title {
+  top: calc(87 * var(--u));
+  font-family: "VN Fourt Carsey", "Title Fallback", serif;
+  font-size: calc(237.26 * var(--u));
+  line-height: 1.06;
+  white-space: nowrap;
+}
+.subtitle {
+  top: calc(309 * var(--u));
+  font-size: calc(46.25 * var(--u));
+  line-height: 1;
+}
+
+.hero { display: block; container-type: inline-size; overflow: hidden; }
+
+.pianoRight, .pianoLeft {
+  position: absolute;
+  width: calc(1370 * var(--u));
+  height: calc(937 * var(--u));
+  max-width: none;
+  pointer-events: none;
+}
+.pianoRight {
+  right: calc(-14 * var(--u));
+  bottom: calc(-414 * var(--u));
+}
+.pianoLeft {
+  left: calc(-728 * var(--u));
+  bottom: calc(-277 * var(--u));
+  transform: rotate(42.76deg);
+}
+
+/* Tablet và mobile: menu thu gọn */
+@media (max-width: 899px) {
+  .links { display: none; }
+  .menu { display: block; }
+}
+
+/* Mobile: hero cao hết màn hình, tên xuống 2 dòng */
+@media (max-width: 767px) {
+  .stage {
+    --u: calc(100cqw / 800);
+    height: calc(100vh - 62px);
+    height: calc(100svh - 62px);
+    min-height: 480px;
+  }
+  .title {
+    top: 14%;
+    font-size: 27cqw;
+  }
+  .title span { display: block; }
+  .subtitle {
+    top: calc(14% + 60cqw);
+    font-size: clamp(24px, 7cqw, 46px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes { animation: none; }
+}
