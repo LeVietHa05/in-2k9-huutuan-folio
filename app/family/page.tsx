@@ -1,7 +1,5 @@
 import ChapterPage, { type Entry } from "@/components/ChapterPage";
 
-import Header from "@/components/Header";
-
 const entries: Entry[] = [
   {
     title: "Bánh chưng with Dad",
@@ -79,7 +77,6 @@ export default function FamilyPage() {
   // Đặt component header của bạn ngay trên <ChapterPage /> (bỏ qua nếu đã có trong layout)
   return (
     <main>
-      <Header />
       <ChapterPage
         chapter={1}
         title="Family & Childhood"

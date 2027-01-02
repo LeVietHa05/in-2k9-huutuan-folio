@@ -17,10 +17,12 @@
 .when { font-size: 15px; color: #5e5b54; }
 
 .photos { display: grid; grid-template-columns: var(--cols); gap: 10px; margin-bottom: 24px; }
-.photos img { display: block; width: 100%; height: clamp(160px, 20vw, 260px); object-fit: cover; border-radius: 12px; }
+.photos img { display: block; width: 100%; height: var(--height); object-fit: cover; border-radius: 12px; }
 
 .text, .quote { font-size: 18.5px; line-height: 1.6; }
 .quote { padding-left: 26px; border-left: 3px solid #97ab98; }
+
+.note { padding-top: 24px; border-top: 1px solid #e2ded5; font-size: 18.5px; font-style: italic; color: #5e5b54; }
 
 .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 48px; padding: 44px 28px; border: 1px solid #d8d3c8; }
 .pager a { font: 700 20px var(--serif), serif; color: inherit; text-decoration: none; }

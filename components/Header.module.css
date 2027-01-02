@@ -1,0 +1,97 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f3f2ee;
+  border-bottom: 1px solid #dddbd5;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  animation: drop 0.5s ease-out backwards;
+}
+.scrolled {
+  background: rgb(243 242 238 / 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.08);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 61px;
+  max-width: 1164px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.nav a { color: #161616; text-decoration: none; white-space: nowrap; }
+
+.brand { font-size: 20px; transition: letter-spacing 0.3s, color 0.3s; }
+.nav .brand:hover { color: #2f6b3a; letter-spacing: 0.02em; }
+
+.links, .menu ul { list-style: none; margin: 0; padding: 0; font-size: 17px; }
+
+/* Desktop: gạch chân trượt từ trái sang */
+.links { display: flex; gap: 31px; }
+.links a {
+  display: block;
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.25s, transform 0.25s;
+}
+.links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: #2f6b3a;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.links a:hover { color: #2f6b3a; transform: translateY(-2px); }
+.links a:hover::after,
+.links a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* Mobile: nút 3 gạch biến thành dấu X, menu trượt xuống */
+.menu { display: none; }
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary span { width: 22px; height: 2px; background: #161616; transition: transform 0.3s, opacity 0.2s; }
+.menu[open] summary span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu[open] summary span:nth-child(2) { opacity: 0; }
+.menu[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu ul {
+  position: absolute;
+  inset: 100% 0 auto 0;
+  background: #f3f2ee;
+  padding: 8px 20px 16px;
+  box-shadow: 0 12px 20px rgb(0 0 0 / 0.1);
+}
+.menu[open] ul { animation: drop 0.25s ease-out; }
+.menu li a { display: block; padding: 10px 0; transition: padding 0.2s, color 0.2s; }
+.menu li a:hover,
+.menu li a[aria-current="page"] { padding-left: 10px; color: #2f6b3a; }
+
+@keyframes drop {
+  from { opacity: 0; translate: 0 -12px; }
+}
+
+@media (max-width: 899px) {
+  .links { display: none; }
+  .menu { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header, .header * , .header *::after { animation: none !important; transition: none !important; }
+}
