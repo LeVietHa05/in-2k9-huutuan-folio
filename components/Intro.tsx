@@ -1,6 +1,5 @@
 import { Newsreader } from "next/font/google";
 import styles from "./Intro.module.css";
-import Header from "./Header";
 import Link from "next/link";
 
 const newsreader = Newsreader({
@@ -11,7 +10,6 @@ const newsreader = Newsreader({
 export default function Intro() {
   return (
     <section id="intro" className={`${styles.intro} ${newsreader.className}`}>
-      <Header />
 
       <Link href="/home" className={styles.hero} aria-label="Vào trang Home">
         <div className={styles.hero}>
